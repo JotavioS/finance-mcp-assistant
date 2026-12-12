@@ -12,13 +12,24 @@
 
 - Primeira geração: 24 testes e build aprovados conforme relatório do Lovable; testes de navegador desktop/mobile.
 - Revisão com snapshot: commit Lovable 29cab80057764333dcedb0b92d278f22baa48945; 31 testes aprovados conforme relatório do agente e verificação automática sem erros. O Lovable informou esgotamento de créditos antes de concluir documentação, build completo, testes de navegador ou capturas desta revisão.
-- Publicação inicial: HTTP 200 verificado. A revisão atual precisa ser republicada e conferida.
+- Revisão com snapshot republicada no Lovable: HTTP 200 e valores confirmados no navegador.
 - Exportação manual do código gerado no Lovable para GitHub; não é sincronização nativa.
 
 ## Pendências
 
-- Confirmar build e teste local da exportação.
-- Capturar chat da versão com snapshot e Codex (sem segredos).
-- Republicar snapshot no Lovable.
+- Concluído: exportação local, 31/31 testes Vitest e build de produção (exit 0).
+- Capturas de Codex ainda pendentes; cinco capturas do aplicativo em produção disponíveis abaixo.
+- Concluído: republicação do snapshot no Lovable.
 - Ativar Etapa 2, configurar segredos no backend e testar API.
 - Se desejado, conectar a sincronização nativa GitHub pelo editor do Lovable.
+
+## Validação independente em produção
+
+- [Saldo](evidencias/01-saldo.png)
+- [Transações recentes](evidencias/02-transacoes.png)
+- [Categorias](evidencias/03-categorias.png)
+- [Padrões de gastos](evidencias/04-padroes.png)
+- [Mobile](evidencias/05-mobile.png)
+- [Resultado Playwright](evidencias/teste-navegador.json)
+
+Cinco verificações aprovadas; as imagens foram coletadas da aplicação pública, não simuladas.

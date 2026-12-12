@@ -1,0 +1,11 @@
+{
+  "url": "https://finance-mcp-assistant.lovable.app/",
+  "checks": [
+    "Qual é o meu saldo disponível? -> 433,00",
+    "Mostre as 5 últimas transações -> 5,77",
+    "Quanto gastei por categoria? -> 13.441,27",
+    "Quais são meus padrões de gastos? -> 77,69",
+    "Mobile 390x844 -> saldo 433,00"
+  ],
+  "status": "passed"
+}

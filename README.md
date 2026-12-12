@@ -6,7 +6,7 @@ Chat financeiro educacional do Banco Aurora Digital (fictício), criado e hosped
 **Aplicativo publicado:** https://finance-mcp-assistant.lovable.app/  
 **Projeto Lovable:** https://lovable.dev/projects/9a13b30f-05d4-4326-86ed-127451d048cc
 
-> Dados fictícios. A revisão deste repositório usa um snapshot sanitizado da Plaid Sandbox obtido em 12/12/2026, e não consulta em tempo real. A publicação inicial ainda pode servir a revisão anterior até a republicação do snapshot.
+> Dados fictícios. A revisão deste repositório usa um snapshot sanitizado da Plaid Sandbox obtido em 12/12/2026, e não consulta em tempo real. A revisão com o snapshot foi republicada e validada em produção.
 
 ## Objetivo e cenário
 
