@@ -18,7 +18,7 @@
 ## Pendências
 
 - Concluído: exportação local, 31/31 testes Vitest e build de produção (exit 0).
-- Capturas de Codex ainda pendentes; cinco capturas do aplicativo em produção disponíveis abaixo.
+- [Tabelas originais da sessão Codex (extração sanitizada)](evidencias/codex-sandbox.md). Captura de tela original do Codex ainda pendente; cinco capturas do aplicativo em produção disponíveis abaixo.
 - Concluído: republicação do snapshot no Lovable.
 - Ativar Etapa 2, configurar segredos no backend e testar API.
 - Se desejado, conectar a sincronização nativa GitHub pelo editor do Lovable.
@@ -33,3 +33,7 @@
 - [Resultado Playwright](evidencias/teste-navegador.json)
 
 Cinco verificações aprovadas; as imagens foram coletadas da aplicação pública, não simuladas.
+
+## Registro da sessão Codex recuperado
+
+O log local da sessão de 12/12/2026 confirma as rotas accounts/get, accounts/balance/get e transactions/sync na rotina de consulta e HISTORICAL_UPDATE_COMPLETE no resultado da ferramenta. As tabelas da resposta final foram extraídas para [codex-sandbox.md](evidencias/codex-sandbox.md), sem comandos, credenciais ou identificadores. Não é captura de tela. A consulta usou um Item existente; criação pelo MCP não confirmada.

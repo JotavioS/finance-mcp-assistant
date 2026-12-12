@@ -62,6 +62,7 @@ Configure as variáveis do ambiente local pelo mecanismo seguro de sua escolha. 
 - [OpenSpec e roteiro da Etapa 1](docs/openspec.md)
 - [Especificação da Etapa 2](docs/backend-plaid.md)
 - [Evidências e status](docs/evidencias.md)
+- [Tabelas originais da sessão Codex, sanitizadas](docs/evidencias/codex-sandbox.md)
 - [Validação independente dos dados](docs/validacao-sandbox.md)
 - [Snapshot sanitizado](src/lib/finance/finance-mcp-assistant-plaid-sandbox.json)
 
