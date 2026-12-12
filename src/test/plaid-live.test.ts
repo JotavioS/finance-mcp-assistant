@@ -158,3 +158,18 @@ describe("Plaid live server", () => {
     expect(r.headers.get("cache-control")).toContain("no-store");
   });
 });
+
+describe("Cloudflare redirect compatibility", () => {
+  it("uses manual redirects and refuses to forward credentials", async () => {
+    const f = vi.fn(async (_input: RequestInfo | URL, init?: RequestInit) => {
+      expect(init?.redirect).toBe("manual");
+      return new Response(null, { status: 302, headers: { Location: "https://example.test" } });
+    });
+    await expect(plaidClient(env, f).read(90, now)).rejects.toThrow("PLD_REDIRECT");
+    expect(f).toHaveBeenCalledTimes(1);
+  });
+  it("distinguishes non-JSON upstream responses", async () => {
+    const f = vi.fn(async () => new Response("not JSON", { status: 502 }));
+    await expect(plaidClient(env, f).read(90, now)).rejects.toThrow("PLD_RESPONSE_502");
+  });
+});

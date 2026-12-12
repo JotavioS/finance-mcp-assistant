@@ -140,11 +140,20 @@ export function plaidClient(env: Env, request: Requester = fetch) {
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ ...body, client_id, secret, access_token }),
           signal: AbortSignal.timeout(10000),
-          redirect: "error",
+          // Older Cloudflare compatibility dates do not support redirect: "error".
+          redirect: "manual",
         });
+
+      } catch {
+        throw new PublicError(502, "Falha de transporte para a Plaid Sandbox (PLD_TRANSPORT).");
+      }
+      // Do not follow redirects: credentials must never be forwarded to a different host.
+      if (res.status >= 300 && res.status < 400)
+        throw new PublicError(502, "Redirecionamento inesperado da Plaid Sandbox (PLD_REDIRECT).");
+      try {
         payload = await res.json();
       } catch {
-        throw new PublicError(502, "Não foi possível consultar a Plaid Sandbox.");
+        throw new PublicError(502, "Resposta nao JSON da Plaid Sandbox (PLD_RESPONSE_" + res.status + ").");
       }
       if (res.ok) return payload;
       const error = (payload as { error_code?: unknown } | null)?.error_code;
