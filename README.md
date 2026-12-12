@@ -92,3 +92,7 @@ A integração ativa será implementada no backend do Lovable, com os três segr
 - [Pluggy MCP](https://docs.pluggy.ai/pt/docs/developer-tools/mcp)
 - [Plaid Sandbox](https://plaid.com/docs/sandbox/)
 - [API de transações](https://plaid.com/docs/api/products/transactions/)
+
+## Branch de evolução: backend Plaid
+
+Nesta branch, o modo privado /plaid-sandbox e POST /api/plaid/chat foram implementados manualmente no código exportado do Lovable. Testes com mocks: 40/40; build e TypeScript aprovados. Não publicado nem conectado ao runtime do Lovable. A versão de produção continua no snapshot da Etapa 1. Consulte docs/backend-plaid.md para sincronização, quatro secrets e limites do laboratório.

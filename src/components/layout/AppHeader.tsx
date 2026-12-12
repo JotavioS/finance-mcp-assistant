@@ -18,7 +18,10 @@ export function AppHeader() {
         <span>Dados fictícios • Ambiente demonstrativo</span>
       </div>
       <div className="mx-auto grid w-full max-w-7xl grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-4 py-3 lg:px-6">
-        <Link to="/" className="flex min-w-0 items-center gap-3 rounded-lg focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring">
+        <Link
+          to="/"
+          className="flex min-w-0 items-center gap-3 rounded-lg focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
+        >
           <Logo />
           <span className="min-w-0">
             <span className="block font-display text-sm font-bold leading-tight sm:truncate sm:text-lg">
@@ -29,7 +32,7 @@ export function AppHeader() {
             </span>
           </span>
         </Link>
-        <nav aria-label="Principal" className="flex shrink-0 items-center gap-1">
+        <nav aria-label="Principal" className="flex flex-wrap justify-end items-center gap-1">
           <Link
             to="/"
             className={linkClass}
@@ -37,6 +40,9 @@ export function AppHeader() {
             activeOptions={{ exact: true, includeSearch: false }}
           >
             Chat
+          </Link>
+          <Link to="/plaid-sandbox" className={linkClass} activeProps={{ className: activeClass }}>
+            Sandbox
           </Link>
           <Link to="/como-funciona" className={linkClass} activeProps={{ className: activeClass }}>
             Como funciona

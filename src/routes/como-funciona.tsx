@@ -165,7 +165,7 @@ function ComoFunciona() {
 
       <Section id="etapa-2" icon={<ShieldCheck />} title="Arquitetura-alvo da Etapa 2">
         <p>
-          Na próxima etapa, o snapshot dá lugar a dados de sandbox buscados por um servidor a cada
+          No modo privado, o snapshot dá lugar a dados de sandbox buscados por um servidor a cada
           pergunta. As credenciais ficam <strong>somente no servidor</strong>: o navegador nunca
           recebe <span className={code}>PLAID_CLIENT_ID</span>,{" "}
           <span className={code}>PLAID_SECRET</span> nem tokens de acesso.
@@ -193,7 +193,7 @@ Mesmos cálculos e mesmas respostas do chat, com dados do momento da pergunta`}
         <p>
           Os endpoints acima são <strong>referências de projeto</strong> para a Etapa 2. Este
           projeto não registra quais endpoints específicos o autor chamou para gerar o snapshot, e
-          o aplicativo não chama nenhum deles.
+          o modo demonstrativo não chama nenhum deles. O modo privado utiliza accounts/get e transactions/get quando configurado.
         </p>
       </Section>
 
@@ -224,7 +224,7 @@ Mesmos cálculos e mesmas respostas do chat, com dados do momento da pergunta`}
           <li className="flex items-start gap-2">
             <CircleDashed className="mt-0.5 size-4 shrink-0 text-debt" aria-hidden="true" />
             <span>
-              <strong>Não existe:</strong> consulta em tempo real ou conexão MCP a partir do
+              <strong>No modo demonstrativo não existe:</strong> consulta sob demanda ou conexão MCP a partir do
               aplicativo, nem dados reais de qualquer pessoa.
             </span>
           </li>

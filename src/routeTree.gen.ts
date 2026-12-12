@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ComoFuncionaRouteImport } from './routes/como-funciona'
+import { Route as PlaidSandboxRouteImport } from './routes/plaid-sandbox'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -22,31 +23,40 @@ const ComoFuncionaRoute = ComoFuncionaRouteImport.update({
   path: '/como-funciona',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PlaidSandboxRoute = PlaidSandboxRouteImport.update({
+  id: '/plaid-sandbox',
+  path: '/plaid-sandbox',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/como-funciona': typeof ComoFuncionaRoute
+  '/plaid-sandbox': typeof PlaidSandboxRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/como-funciona': typeof ComoFuncionaRoute
+  '/plaid-sandbox': typeof PlaidSandboxRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/como-funciona': typeof ComoFuncionaRoute
+  '/plaid-sandbox': typeof PlaidSandboxRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/como-funciona'
+  fullPaths: '/' | '/como-funciona' | '/plaid-sandbox'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/como-funciona'
-  id: '__root__' | '/' | '/como-funciona'
+  to: '/' | '/como-funciona' | '/plaid-sandbox'
+  id: '__root__' | '/' | '/como-funciona' | '/plaid-sandbox'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ComoFuncionaRoute: typeof ComoFuncionaRoute
+  PlaidSandboxRoute: typeof PlaidSandboxRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -65,12 +75,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ComoFuncionaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/plaid-sandbox': {
+      id: '/plaid-sandbox'
+      path: '/plaid-sandbox'
+      fullPath: '/plaid-sandbox'
+      preLoaderRoute: typeof PlaidSandboxRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ComoFuncionaRoute: ComoFuncionaRoute,
+  PlaidSandboxRoute: PlaidSandboxRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
